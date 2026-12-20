@@ -5,8 +5,7 @@ if ping -c 1 8.8.8.8 > /dev/null 2>&1;
 then
 	echo -e  ${GREEN}"${bold}Internet is ON ;)"${NC}
 else
-	echo -e  ${RED}"${bold}ERROR ! No internet connection detected :("${NC}
-	exit 1
+	echo -e  ${RED}"${bold}ERROR ! No internet connection detected or ping is blocked"${NC}
 fi	
 sleep 1
 sudo apt update
