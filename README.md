@@ -1,5 +1,5 @@
 
-# archus-b_linux — Auto Arch USB Boot Medium Creator
+# archus-b_linux - Auto Arch USB Boot Medium Creator
 
 > Create a bootable **Arch Linux** USB from a Debian/Ubuntu host — fully automated: partitioning, verified bootstrap download, two-stage chroot install, GRUB setup, and optional RAMROOT.
 
@@ -45,7 +45,6 @@ It takes care of:
 **Host OS**: Debian/Ubuntu (APT available).  
 **Privileges**: run **as root** (the main script exits otherwise).  
 **Connectivity**: stable internet (downloads & key retrieval).  
-**Target USB**: ≤ **32 GB** (current scripts enforce a size limit).  
 **UEFI** firmware (GRUB is installed in UEFI mode with `--removable`).
 
 **Host packages auto-installed** (if missing): `parted`, `dosfstools` (for `mkfs.fat`), `gnupg` (`gpg`), `zstd`, `curl`, `wget`, plus utilities like `fatlabel`, `e2label` (package names may vary on Debian/Ubuntu).
@@ -86,7 +85,6 @@ After completion, your USB should be UEFI-bootable into the installed Arch envir
 ### Partitioning: `fdisk_create.sh`
 - Detects actual **USB** devices (via `udevadm`), prints them, and **asks for confirmation**.
 - If selected device has mounted partitions, tries to **umount** them.
-- Enforces **size ≤ 32 GB** (current logic).
 - Creates **GPT**:  
   - **Partition 1**: ESP, **1 GB**, flags `boot, esp`, format FAT, label `ARCHEFIBOOT`.  
   - **Partition 2**: root, rest of disk, `ext4`, label `ARCHROOT`.
