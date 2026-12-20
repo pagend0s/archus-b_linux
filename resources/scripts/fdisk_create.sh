@@ -42,24 +42,23 @@ lsblk -o NAME,SIZE,LABEL | awk -v drive="$for_awk" '{
         else print $0
         }'
 sleep 2
-echo -e ${RED}${bold}
-read -p "Continue ? ALL DATA WILL BE LOST ON THIS USB: (y/n)?" choice
-echo -e ${NC} 
-while true; do
-  read -p "Enter choice (y/n): " choice
-  case "$choice" in
-    y|Y ) echo "yes"; break;;
-    n|N ) echo "no"; break;;
-    * ) echo "invalid, please try again";;
-  esac
-done
-if [[ "$choice" == "n" ||  "$choice" == "N" ]]; then
-	exit 1
-elif [[ "$choice" == "y" ||  "$choice" == "yes" ||  "$choice" == "Y" ||  "$choice" == "YES" ]]; then 
-		:
-else
-	exit 1
-fi
+echo -e "${RED}${bold}"
+read -p "Continue? ALL DATA WILL BE LOST ON THIS USB! (y/n): " choice
+echo -e "${NC}"
+
+case "$choice" in
+    y|Y|yes|YES)
+        echo "Continuing..."
+        ;;
+    n|N|no|NO)
+        echo "Operation cancelled."
+        exit 1
+        ;;
+    *)
+        echo "Invalid choice. Operation cancelled."
+        exit 1
+        ;;
+esac
 
 to_umount=$(findmnt -no SOURCE,TARGET | grep $usb_mount | awk '{print $1}')
 if [[ -z "$to_umount" ]];
@@ -81,17 +80,17 @@ else
 	done
 fi
 
-DEVICE="$usb_mount"
-SIZE_BYTES=$(sudo blockdev --getsize64 "$DEVICE")
+#DEVICE="$usb_mount"
+#SIZE_BYTES=$(sudo blockdev --getsize64 "$DEVICE")
 
-TRESHOLD=$((32 * 1024 *1024 * 1024))
+#TRESHOLD=$((32 * 1024 *1024 * 1024))
 
-if [[ "$SIZE_BYTES" -gt "$TRESHOLD" ]];
-then
-        echo -e ${RED}${bold}"The USB which is selected is unfortunately not suitable because it is larger than 32GB and FAT16 partition (uefi boot)" 
-        echo -e "will not be recognize during boot, in other words, the disk must be less or equal 32 GB"{NC}
-        exit 1
-fi
+#if [[ "$SIZE_BYTES" -gt "$TRESHOLD" ]];
+#then
+#        echo -e ${RED}${bold}"The USB which is selected is unfortunately not suitable because it is larger than 32GB and FAT16 partition (uefi boot)" 
+#        echo -e "will not be recognize during boot, in other words, the disk must be less or equal 32 GB"{NC}
+#        exit 1
+#fi
 
 
 esp_partition="$usb_mount""1"
