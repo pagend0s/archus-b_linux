@@ -90,7 +90,7 @@ else
 
 fi
 
-pacman -Scc --noconfirm
+printf 'y' | pacman -Scc
 
 umount -l /mnt/esp/
 
